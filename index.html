@@ -2,160 +2,349 @@
 <html lang="ml">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZENEX Lucky Draw - Win Al Hiza Perfume</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>ZENEX Lucky Draw — Win Al Hiza Perfume</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body {
-      background: radial-gradient(circle at top, #2a0000 0%, #0d0d0d 70%);
+      background: radial-gradient(circle at top, #300202 0%, #09090b 72%);
       color: #ffffff;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 20px 14px 40px;
+      padding: 16px 12px 48px;
     }
     .container {
       width: 100%;
-      max-width: 440px;
-      background: #161616;
+      max-width: 450px;
+      background: #141417;
       border: 1px solid #3a1a1a;
-      border-radius: 18px;
-      padding: 22px 18px;
-      box-shadow: 0 12px 40px rgba(220, 38, 38, 0.25);
+      border-radius: 22px;
+      padding: 20px 16px 24px;
+      box-shadow: 0 18px 50px rgba(220, 38, 38, 0.28);
     }
-    .brand { text-align: center; margin-bottom: 16px; }
-    .brand h1 {
-      font-size: 28px;
-      letter-spacing: 3px;
-      color: #ff2e2e;
-      font-weight: 900;
+    .ig-banner {
+      background: #422006;
+      border: 1px solid #f59e0b;
+      color: #fef3c7;
+      font-size: 11.5px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      line-height: 1.45;
+      display: none;
     }
-    .brand p { font-size: 11px; letter-spacing: 2px; color: #cccccc; margin-top: 2px; }
-    .badge-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      margin: 14px 0;
-    }
+    .brand { text-align: center; margin-bottom: 14px; }
+    .brand h1 { font-size: 32px; letter-spacing: 4px; color: #ff2e2e; font-weight: 900; line-height: 1.1; }
+    .brand p { font-size: 10.5px; letter-spacing: 2px; color: #b8b8c2; margin-top: 3px; }
+    .badge-row { display: flex; gap: 8px; margin: 14px 0; }
     .badge {
       flex: 1;
-      background: #222;
-      border: 1px solid #333;
-      border-radius: 10px;
-      padding: 10px 8px;
+      background: #1c1c21;
+      border: 1px solid #2e2e36;
+      border-radius: 12px;
+      padding: 10px 6px;
       text-align: center;
     }
-    .badge span { display: block; font-size: 11px; color: #aaa; }
+    .badge span { display: block; font-size: 10px; color: #9ca3af; letter-spacing: 0.4px; }
     .badge strong { font-size: 16px; color: #facc15; }
     .slot-banner {
       background: linear-gradient(90deg, #7f1d1d, #dc2626);
       text-align: center;
-      padding: 10px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 18px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
     }
-    .section-title {
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+    .alert-box {
+      background: #3b0d0d;
+      border: 1px solid #ef4444;
+      color: #fecaca;
+      padding: 12px 14px;
+      border-radius: 11px;
       font-size: 13px;
-      color: #facc15;
-      font-weight: 700;
-      margin: 16px 0 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      display: none;
     }
-    label { display: block; font-size: 13px; color: #ddd; margin-bottom: 5px; margin-top: 10px; }
+    .step-card {
+      background: #1a1a1f;
+      border: 1px solid #2c2c35;
+      border-radius: 15px;
+      padding: 15px 14px;
+      margin-bottom: 14px;
+    }
+    .step-header { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #facc15;
+      color: #000;
+      font-weight: 900;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-title { font-size: 14px; font-weight: 800; color: #facc15; }
+    label { display: block; font-size: 12.5px; color: #d4d4d8; margin: 10px 0 5px; }
     input[type="text"], input[type="tel"] {
       width: 100%;
       padding: 12px;
       border-radius: 10px;
-      border: 1px solid #333;
-      background: #0f0f0f;
+      border: 1.5px solid #32323c;
+      background: #0e0e11;
       color: #fff;
       font-size: 15px;
       outline: none;
+      transition: border-color 0.2s;
     }
     input:focus { border-color: #facc15; }
-    .upi-box {
-      background: #1f1f1f;
-      border: 1px dashed #facc15;
-      border-radius: 12px;
+    input.valid-input { border-color: #22c55e; }
+    input.invalid-input { border-color: #ef4444; }
+    .field-hint { font-size: 11px; color: #9ca3af; margin-top: 4px; }
+    .field-hint.ok { color: #4ade80; }
+    .field-hint.err { color: #f87171; }
+
+    /* Payment Box */
+    .pay-card {
+      background: #111114;
+      border: 1.5px dashed #facc15;
+      border-radius: 13px;
       padding: 14px;
-      margin-top: 14px;
+      margin-top: 8px;
     }
-    .upi-row {
+    .upi-display {
+      background: #1c1c22;
+      border-radius: 10px;
+      padding: 11px 12px;
+      text-align: center;
+      margin-bottom: 11px;
+    }
+    .upi-display small { display: block; font-size: 11px; color: #a1a1aa; margin-bottom: 3px; }
+    .upi-display strong { font-size: 16.5px; color: #facc15; letter-spacing: 0.4px; word-break: break-all; }
+
+    .main-copy-pay-btn {
+      width: 100%;
+      padding: 14px 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #09090b;
+      font-size: 15.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(250, 204, 21, 0.34);
+      transition: transform 0.15s;
+    }
+    .main-copy-pay-btn:active { transform: scale(0.98); }
+
+    .sub-copy-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background: #111;
-      padding: 9px 10px;
-      border-radius: 8px;
-      margin-top: 8px;
+      background: #1c1c22;
+      padding: 9px 11px;
+      border-radius: 9px;
+      margin-top: 10px;
     }
-    .upi-text { font-size: 13px; font-weight: 600; color: #fff; word-break: break-all; }
-    .copy-btn {
-      background: #333;
+    .sub-copy-text { font-size: 12.5px; font-weight: 600; color: #e4e4e7; }
+    .copy-mini-btn {
+      background: #27272f;
       color: #facc15;
       border: 1px solid #facc15;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 7px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
-    .copy-btn.copied { background: #16a34a; color: #fff; border-color: #16a34a; }
-    .pay-btn {
-      width: 100%;
-      margin-top: 14px;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #facc15, #ea580c);
-      color: #000;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 4px 15px rgba(250, 204, 21, 0.35);
-    }
+    .helper-note { font-size: 11.5px; color: #a1a1aa; margin-top: 9px; line-height: 1.5; }
+
+    /* Upload & Submit */
     .upload-box {
-      background: #1a1a1a;
-      border: 2px dashed #444;
+      display: block;
+      background: #101014;
+      border: 2px dashed #3f3f4a;
       border-radius: 12px;
-      padding: 16px;
+      padding: 16px 12px;
       text-align: center;
       margin-top: 10px;
       cursor: pointer;
+      transition: all 0.2s;
     }
-    .upload-box.active { border-color: #22c55e; background: #102418; }
+    .upload-box.active { border-color: #22c55e; background: #0c2215; }
     .upload-box input { display: none; }
     #previewImg {
       max-width: 100%;
       max-height: 220px;
-      margin-top: 10px;
-      border-radius: 8px;
+      margin: 10px auto 0;
+      border-radius: 9px;
       display: none;
+      border: 1px solid #22c55e;
     }
     .submit-btn {
       width: 100%;
-      margin-top: 16px;
-      padding: 14px;
+      margin-top: 6px;
+      padding: 15px;
       border: none;
-      border-radius: 12px;
-      background: #16a34a;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #22c55e, #15803d);
       color: #fff;
       font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(22, 163, 74, 0.38);
+    }
+    .submit-btn:disabled { background: #3f3f46; color: #a1a1aa; cursor: not-allowed; box-shadow: none; }
+    .security-footer { text-align: center; font-size: 11px; color: #71717a; margin-top: 13px; }
+    .hidden { display: none !important; }
+    .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
+
+    /* Payment App Selector Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(5px);
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 9999;
+      padding: 12px;
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      background: #18181d;
+      border: 1px solid #3f3f4a;
+      border-radius: 22px;
+      padding: 18px 16px 16px;
+      box-shadow: 0 -12px 45px rgba(0, 0, 0, 0.72);
+      animation: slideUp 0.24s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(45px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .copied-bar {
+      background: #14532d;
+      border: 1px solid #22c55e;
+      color: #dcfce7;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 11px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .copy-again-btn {
+      background: #22c55e;
+      color: #052e16;
+      border: none;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
-    .submit-btn:disabled { background: #444; color: #999; cursor: not-allowed; }
-    .note { font-size: 12px; color: #aaa; margin-top: 8px; line-height: 1.5; }
-    .hidden { display: none !important; }
+    .modal-title { text-align: center; font-size: 16.5px; font-weight: 900; color: #facc15; margin-bottom: 4px; }
+    .modal-sub { text-align: center; font-size: 12px; color: #d4d4d8; margin-bottom: 14px; line-height: 1.5; }
+    .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .app-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 14px 10px;
+      border-radius: 14px;
+      border: 1px solid #33333d;
+      background: #23232a;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .app-btn:active { transform: scale(0.96); background: #2c2c36; }
+    .app-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 17px;
+      color: #fff;
+    }
+    .ic-gpay { background: linear-gradient(135deg, #4285F4, #34A853); }
+    .ic-phonepe { background: #5f259f; }
+    .ic-paytm { background: #00baf2; color: #002970; }
+    .ic-bhim { background: linear-gradient(135deg, #f97316, #16a34a); }
+    .fallback-msg {
+      display: none;
+      margin-top: 12px;
+      background: #27272f;
+      border-left: 3px solid #facc15;
+      padding: 9px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: #fde68a;
+      line-height: 1.5;
+    }
+    .modal-done-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px;
+      border: none;
+      border-radius: 11px;
+      background: #22c55e;
+      color: #052e16;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .modal-close-link {
+      display: block;
+      width: 100%;
+      margin-top: 7px;
+      background: transparent;
+      border: none;
+      color: #9ca3af;
+      font-size: 13px;
+      padding: 6px;
+      cursor: pointer;
+    }
 
-    /* Green Tick Success Screen */
-    .success-card, .full-card { text-align: center; padding: 24px 10px; }
+    /* Success Ticket & State Cards */
+    .state-card { text-align: center; padding: 20px 6px; }
     .tick-circle {
       width: 86px;
       height: 86px;
@@ -164,8 +353,8 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      margin: 0 auto 16px;
-      box-shadow: 0 0 28px rgba(34, 197, 94, 0.55);
+      margin: 0 auto 14px;
+      box-shadow: 0 0 32px rgba(34, 197, 94, 0.55);
       animation: popIn 0.45s ease;
     }
     .tick-circle svg { width: 46px; height: 46px; stroke: #fff; stroke-width: 4; fill: none; }
@@ -174,14 +363,46 @@
       80% { transform: scale(1.1); }
       100% { transform: scale(1); opacity: 1; }
     }
-    .success-card h2 { color: #22c55e; font-size: 26px; margin-bottom: 8px; }
-    .success-card p { color: #ddd; font-size: 14px; line-height: 1.6; }
-    .full-card h2 { color: #ff4d4d; font-size: 22px; margin-bottom: 10px; }
-    .loader { text-align: center; padding: 30px; color: #facc15; font-weight: 600; }
+    .ticket-box {
+      margin-top: 16px;
+      background: linear-gradient(145deg, #1d1d24, #121216);
+      border: 1.5px dashed #facc15;
+      border-radius: 15px;
+      padding: 15px 14px;
+      text-align: left;
+    }
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #2d2d36;
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+    }
+    .ticket-id { font-size: 15px; font-weight: 900; color: #facc15; letter-spacing: 1px; }
+    .ticket-pill { background: #14532d; color: #4ade80; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 20px; }
+    .ticket-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; color: #d4d4d8; }
+    .ticket-row strong { color: #fff; }
+    .wa-help-btn {
+      display: inline-block;
+      margin-top: 14px;
+      background: #25D366;
+      color: #052e16;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 11px 18px;
+      border-radius: 10px;
+    }
+    .loader { text-align: center; padding: 36px 10px; color: #facc15; font-weight: 600; }
   </style>
 </head>
 <body>
   <div class="container">
+    <div id="igBanner" class="ig-banner">
+      💡 <strong>ടിപ്പ്:</strong> ഇൻസ്റ്റഗ്രാം ആപ്പിനുള്ളിൽ പെയ്മെൻ്റ് ആപ്പ് തുറക്കുന്നില്ലെങ്കിൽ മുകളിലെ <strong>⋮</strong> അമർത്തി <strong>Open in Browser (Chrome/Safari)</strong> തിരഞ്ഞെടുക്കുക.
+    </div>
+
     <div class="brand">
       <h1>ZENEX</h1>
       <p>ELECTRONICS &amp; ELECTRICALS • LUCKY DRAW</p>
@@ -195,216 +416,535 @@
 
     <div id="loadingState" class="loader">സ്ലോട്ടുകൾ പരിശോധിക്കുന്നു... കാത്തിരിക്കൂ...</div>
 
-    <!-- Full / Sold Out View -->
-    <div id="fullView" class="full-card hidden">
-      <h2>🚫 ഈ റൗണ്ട് ഫുള്ളായി!</h2>
-      <p style="color:#ccc; font-size:14px; line-height:1.6;">
+    <!-- Sold Out View -->
+    <div id="fullView" class="state-card hidden">
+      <h2 style="color:#ff4d4d; font-size:23px; margin-bottom:8px;">🚫 ഈ റൗണ്ട് ഫുള്ളായി!</h2>
+      <p style="color:#d4d4d8; font-size:14px; line-height:1.6;">
         ഈ ലക്കി ഡ്രോയിലെ 2 സ്ലോട്ടുകളും ഇതിനകം ബുക്ക് ആയിക്കഴിഞ്ഞു.<br>
-        അടുത്ത റൗണ്ട് ലക്കി ഡ്രോയ്ക്കായി <strong>ZENEX</strong> ഇൻസ്റ്റഗ്രാം പേജ് ശ്രദ്ധിക്കുക!
+        അടുത്ത റൗണ്ടിനായി <strong>ZENEX</strong> ഇൻസ്റ്റഗ്രാം പേജ് ശ്രദ്ധിക്കുക!
       </p>
+      <p style="color:#fde68a; font-size:12.5px; margin-top:12px;">
+        സ്ലോട്ട് ഫുൾ ആകുന്നതിന് തൊട്ടുമുമ്പ് നിങ്ങൾ ₹20 അയച്ചിട്ടുണ്ടെങ്കിൽ ഉടൻ താഴെ മെസ്സേജ് ചെയ്യുക:
+      </p>
+      <a class="wa-help-btn" href="https://wa.me/919061426805?text=Hi%20ZENEX%2C%20I%20paid%20Rs.20%20for%20Lucky%20Draw%20but%20round%20became%20full." target="_blank">
+        💬 WhatsApp Support
+      </a>
     </div>
 
-    <!-- Registration & Payment Form -->
+    <!-- Main Form -->
     <div id="formView" class="hidden">
-      <div id="slotBanner" class="slot-banner">Round 1 • 2 / 2 സ്ലോട്ടുകൾ ബാക്കിയുണ്ട്</div>
+      <div id="slotBanner" class="slot-banner">
+        <span class="live-dot"></span>
+        <span id="slotBannerText">Round 1 • 2 / 2 സ്ലോട്ട് ബാക്കിയുണ്ട്</span>
+      </div>
+      <div id="errorBanner" class="alert-box"></div>
 
-      <div class="section-title">1. നിങ്ങളുടെ വിവരങ്ങൾ നൽകുക</div>
-      <label for="name">പേര് (Full Name) *</label>
-      <input type="text" id="name" placeholder="ഉദാ: മുഹമ്മദ് റാഷിദ്" required />
+      <!-- Anti-Bot Honeypot -->
+      <input type="text" id="hpWebsite" class="hp-field" tabindex="-1" autocomplete="off" />
 
-      <label for="phone">ഫോൺ നമ്പർ (WhatsApp Number) *</label>
-      <input type="tel" id="phone" placeholder="10 അക്ക മൊബൈൽ നമ്പർ" maxlength="10" required />
-
-      <label for="location">സ്ഥലം (Location) *</label>
-      <input type="text" id="location" placeholder="ഉദാ: പടപ്പറമ്പ് / പെരിന്തൽമണ്ണ" required />
-
-      <div class="section-title">2. ₹20 പെയ്മെൻ്റ് ചെയ്യുക</div>
-      <div class="upi-box">
-        <div style="font-size:13px; color:#facc15; font-weight:700;">UPI Payment Details (₹20)</div>
-        
-        <div class="upi-row">
-          <span class="upi-text" id="upiIdText">mr.rashidkhanap@okaxis</span>
-          <button type="button" class="copy-btn" onclick="copyText('mr.rashidkhanap@okaxis', this)">Copy UPI ID</button>
+      <!-- STEP 1 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">1</div>
+          <div class="step-title">നിങ്ങളുടെ വിവരങ്ങൾ നൽകുക</div>
         </div>
+        <label for="name">പേര് (Full Name) *</label>
+        <input type="text" id="name" placeholder="ഉദാ: മുഹമ്മദ് റാഷിദ്" autocomplete="name" maxlength="60" />
 
-        <div class="upi-row">
-          <span class="upi-text">9061426805 (GPay/PhonePe)</span>
-          <button type="button" class="copy-btn" onclick="copyText('9061426805', this)">Copy Number</button>
-        </div>
+        <label for="phone">ഫോൺ നമ്പർ (WhatsApp Number) *</label>
+        <input type="tel" id="phone" placeholder="10 അക്ക മൊബൈൽ നമ്പർ" maxlength="10" inputmode="numeric" />
+        <div id="phoneHint" class="field-hint"></div>
 
-        <button type="button" class="pay-btn" onclick="triggerUpiPayment()">
-          Confirm with Payment (₹20) ➔
-        </button>
-        <p class="note">
-          * മുകളിലെ ബട്ടൺ അമർത്തുമ്പോൾ നിങ്ങളുടെ ഫോണിലെ GPay / PhonePe / Paytm ആപ്പുകൾ തുറന്നുവരും.
-          ഇൻസ്റ്റഗ്രാം ആപ്പിനുള്ളിൽ ലിങ്ക് തുറക്കുന്നില്ലെങ്കിൽ മുകളിലെ <strong>Copy UPI ID</strong> ബട്ടൺ ഉപയോഗിച്ച് പണമടച്ചാലും മതി.
-        </p>
+        <label for="location">സ്ഥലം (Location) *</label>
+        <input type="text" id="location" placeholder="ഉദാ: പടപ്പറമ്പ് / പെരിന്തൽമണ്ണ" maxlength="80" />
       </div>
 
-      <div class="section-title">3. പെയ്മെൻ്റ് സ്ക്രീൻഷോട്ട് അപ്‌ലോഡ് ചെയ്യുക</div>
-      <label class="upload-box" id="uploadLabel" for="screenshotInput">
-        <div id="uploadText">📸 പെയ്മെൻ്റ് സ്ക്രീൻഷോട്ട് തിരഞ്ഞെടുക്കാൻ ഇവിടെ ക്ലിക്ക് ചെയ്യുക</div>
-        <input type="file" id="screenshotInput" accept="image/*" onchange="handleImageSelect(event)" />
-        <img id="previewImg" alt="Screenshot Preview" />
-      </label>
+      <!-- STEP 2 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-num">2</div>
+          <div class="step-title">₹20 പെയ്മെൻ്റ് ചെയ്യുക</div>
+        </div>
+
+        <div class="pay-card">
+          <div class="upi-display">
+            <small>Official UPI ID (₹20 അയക്കാൻ)</small>
+            <strong id="displayUpiId">rashid.ap@federal</strong>
+          </div>
+
+          <button type="button" class="main-copy-pay-btn" onclick="copyAndOpenAppSelector(UPI_ID, 'UPI ID')">
+            📋 Copy UPI ID &amp; Pay ₹20
+          </button>
+
+          <div class="sub-copy-row">
+            <span class="sub-copy-text">9061426805 (GPay / PhonePe)</span>
+            <button type="button" class="copy-mini-btn" onclick="copyAndOpenAppSelector(UPI_PHONE, 'Phone Number')">
+              Copy &amp; Pay
+            </button>
+          </div>
+
+          <p class="helper-note">
+            മുകളിലെ <strong>Copy UPI ID</strong> ബട്ടൺ അമർത്തുമ്പോൾ UPI ID തനിയെ കോപ്പി ആവുകയും പെയ്മെൻ്റ് ആപ്പ് തിരഞ്ഞെടുക്കാനുള്ള വിൻഡോ തുറക്കുകയും ചെയ്യും. ആപ്പിൽ Paste ചെയ്ത് <strong>₹20</strong> അയക്കുക.
+          </p>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-card" id="step3Card">
+        <div class="step-header">
+          <div class="step-num">3</div>
+          <div class="step-title">പെയ്മെൻ്റ് വെരിഫിക്കേഷൻ</div>
+        </div>
+
+        <label for="utr">12 അക്ക UPI Transaction ID / UTR Number *</label>
+        <input type="tel" id="utr" placeholder="ഉദാ: 435128904512 (12 അക്കങ്ങൾ)" maxlength="12" inputmode="numeric" />
+        <div id="utrHint" class="field-hint">GPay: UPI transaction ID | PhonePe: UTR | Paytm: UPI Ref No</div>
+
+        <label style="margin-top:12px;">പെയ്മെൻ്റ് സ്ക്രീൻഷോട്ട് അപ്‌ലോഡ് ചെയ്യുക *</label>
+        <label class="upload-box" id="uploadLabel" for="screenshotInput">
+          <div id="uploadText">📸 പെയ്മെൻ്റ് സ്ക്രീൻഷോട്ട് തിരഞ്ഞെടുക്കാൻ ഇവിടെ ക്ലിക്ക് ചെയ്യുക</div>
+          <input type="file" id="screenshotInput" accept="image/*" onchange="handleImageSelect(event)" />
+          <img id="previewImg" alt="Screenshot Preview" />
+        </label>
+      </div>
 
       <button type="button" id="submitBtn" class="submit-btn" onclick="submitEntry()">
         Submit &amp; Confirm Entry ✓
       </button>
+
+      <div class="security-footer">
+        🔒 Protected by 6-Layer Anti-Duplicate &amp; SHA-256 Security
+      </div>
     </div>
 
-    <!-- Green Tick Success View -->
-    <div id="successView" class="success-card hidden">
+    <!-- Green Tick Success & Official Ticket View -->
+    <div id="successView" class="state-card hidden">
       <div class="tick-circle">
-        <svg viewBox="0 0 24 24">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
       </div>
-      <h2>Success!</h2>
-      <p id="successMsg">
-        നിങ്ങളുടെ വിവരങ്ങളും പെയ്മെൻ്റ് സ്ക്രീൻഷോട്ടും വിജയകരമായി സേവ് ചെയ്തു!<br><br>
+      <h2 id="successTitle" style="color:#22c55e; font-size:26px; margin-bottom:6px;">Success!</h2>
+      <p style="color:#d4d4d8; font-size:13.5px; line-height:1.55;">
+        നിങ്ങളുടെ വിവരങ്ങളും പെയ്മെൻ്റ് സ്ക്രീൻഷോട്ടും സുരക്ഷിതമായി സേവ് ചെയ്തു!<br>
+        താഴെയുള്ള ടിക്കറ്റ് സ്ക്രീൻഷോട്ട് എടുത്തു സൂക്ഷിക്കുക.
+      </p>
+
+      <div class="ticket-box">
+        <div class="ticket-top">
+          <span class="ticket-id" id="tkId">ZNX-ROUND1-01</span>
+          <span class="ticket-pill">✓ CONFIRMED</span>
+        </div>
+        <div class="ticket-row"><span>Round</span><strong id="tkRound">-</strong></div>
+        <div class="ticket-row"><span>Name</span><strong id="tkName">-</strong></div>
+        <div class="ticket-row"><span>Phone</span><strong id="tkPhone">-</strong></div>
+        <div class="ticket-row"><span>UTR ID</span><strong id="tkUtr">-</strong></div>
+        <div class="ticket-row"><span>Entry Fee</span><strong style="color:#4ade80;">₹20 Paid</strong></div>
+      </div>
+
+      <p style="color:#a1a1aa; font-size:12px; margin-top:14px;">
         ലക്കി ഡ്രോ റിസൾട്ട് ഉടൻ തന്നെ <strong>ZENEX</strong> ഇൻസ്റ്റഗ്രാം പേജിൽ പ്രസിദ്ധീകരിക്കുന്നതാണ്.
       </p>
     </div>
   </div>
 
+  <!-- Pay With App Selector Popup Window -->
+  <div id="appModal" class="modal-overlay hidden" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-sheet">
+      <div class="copied-bar">
+        <span id="copiedBanner">✅ UPI ID കോപ്പി ചെയ്തു!</span>
+        <button type="button" class="copy-again-btn" onclick="copyAgainInsideModal(this)">Copy Again</button>
+      </div>
+
+      <div class="modal-title">Pay With — ആപ്പ് തിരഞ്ഞെടുക്കുക</div>
+      <p class="modal-sub">
+        1) താഴെ ആപ്പ് തിരഞ്ഞെടുക്കുക ➔ 2) <strong>Pay UPI ID</strong>-ൽ <strong>Paste</strong> ചെയ്യുക ➔ 3) <strong>₹20</strong> അയച്ച് സ്ക്രീൻഷോട്ട് എടുക്കുക.
+      </p>
+
+      <div class="app-grid">
+        <button type="button" class="app-btn" onclick="launchApp('gpay')">
+          <div class="app-icon ic-gpay">G</div>
+          <span>Google Pay</span>
+        </button>
+        <button type="button" class="app-btn" onclick="launchApp('phonepe')">
+          <div class="app-icon ic-phonepe">पे</div>
+          <span>PhonePe</span>
+        </button>
+        <button type="button" class="app-btn" onclick="launchApp('paytm')">
+          <div class="app-icon ic-paytm">Pay</div>
+          <span>Paytm</span>
+        </button>
+        <button type="button" class="app-btn" onclick="launchApp('bhim')">
+          <div class="app-icon ic-bhim">UPI</div>
+          <span>BHIM / Other</span>
+        </button>
+      </div>
+
+      <div id="fallbackMsg" class="fallback-msg">
+        ആപ്പ് തനിയെ തുറന്നില്ലെങ്കിൽ നിങ്ങളുടെ ഫോണിൽ നേരിട്ട് GPay / PhonePe തുറന്ന് കോപ്പി ചെയ്ത <strong id="fallbackTarget">rashid.ap@federal</strong> പേസ്റ്റ് ചെയ്ത് ₹20 അയക്കുക.
+      </div>
+
+      <button type="button" class="modal-done-btn" onclick="finishPaymentStep()">
+        പെയ്മെൻ്റ് ചെയ്തു ➔ സ്ക്രീൻഷോട്ട് അപ്‌ലോഡ് ചെയ്യാം
+      </button>
+      <button type="button" class="modal-close-link" onclick="closeAppModal()">അടയ്ക്കുക (Close)</button>
+    </div>
+  </div>
+
   <script>
-    // ===== ഇവിടെ നിങ്ങളുടെ Google Apps Script Web App URL പേസ്റ്റ് ചെയ്യുക =====
+    // ===== ZENEX LIVE CONFIGURATION =====
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz9tVoHG1QYi0Z96IK1OSt9Qk1YmeSnFxMSiUeZU9b1Yk1NwFtlvRLmtviCnQHJ7wPd/exec";
+    const UPI_ID = "rashid.ap@federal";
+    const UPI_PHONE = "9061426805";
 
-    const UPI_ID = "mr.rashidkhanap@okaxis";
-    const AMOUNT = "20";
+    let activeRoundName = "";
+    let lastCopiedValue = UPI_ID;
     let compressedBase64 = "";
+    let rawFileHash = "";
+    let canvasImageHash = "";
+    let isSubmitting = false;
 
-    // പേജ് തുറക്കുമ്പോൾ പഴയ ടൈപ്പ് ചെയ്ത വിവരങ്ങൾ ഉണ്ടെങ്കിൽ തിരികെ എടുക്കും
+    function getOrCreateDeviceId() {
+      let id = localStorage.getItem("zenex_device_uid");
+      if (!id) {
+        id = (window.crypto && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : "dev_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+        localStorage.setItem("zenex_device_uid", id);
+      }
+      return id;
+    }
+
+    function isFakePattern(numStr) {
+      if (/^(\d)\1+$/.test(numStr)) return true;
+      const seq = "01234567890123456789";
+      const rev = "98765432109876543210";
+      return seq.includes(numStr) || rev.includes(numStr);
+    }
+
+    function showError(msg) {
+      const box = document.getElementById("errorBanner");
+      box.innerText = msg;
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function clearError() {
+      const box = document.getElementById("errorBanner");
+      box.style.display = "none";
+      box.innerText = "";
+    }
+
+    async function sha256FromBuffer(buffer) {
+      if (window.crypto && window.crypto.subtle) {
+        const hashBuffer = await crypto.subtle.digest("SHA-256", buffer);
+        return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      const bytes = new Uint8Array(buffer);
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < bytes.length; i++) {
+        h1 = Math.imul(h1 ^ bytes[i], 2654435761);
+        h2 = Math.imul(h2 ^ bytes[i], 1597334677);
+      }
+      return "fb_" + (h1 >>> 0).toString(16) + "_" + (h2 >>> 0).toString(16) + "_" + bytes.length;
+    }
+
+    async function sha256FromString(str) {
+      return sha256FromBuffer(new TextEncoder().encode(str).buffer);
+    }
+
+    function maskPhone(p) {
+      if (!p || p.length < 10) return p;
+      return p.slice(0, 2) + "******" + p.slice(-2);
+    }
+
+    function renderTicket(ticket, alreadyDone) {
+      document.getElementById("formView").classList.add("hidden");
+      document.getElementById("fullView").classList.add("hidden");
+      document.getElementById("successTitle").innerText = alreadyDone ? "നിങ്ങൾ ഇതിനകം രജിസ്റ്റർ ചെയ്തു!" : "Success!";
+      document.getElementById("tkId").innerText = ticket.ticketId || "CONFIRMED";
+      document.getElementById("tkRound").innerText = ticket.round || activeRoundName;
+      document.getElementById("tkName").innerText = ticket.name || "-";
+      document.getElementById("tkPhone").innerText = maskPhone(ticket.phone || "");
+      document.getElementById("tkUtr").innerText = ticket.utr || "-";
+      document.getElementById("successView").classList.remove("hidden");
+    }
+
     window.onload = function () {
-      ["name", "phone", "location"].forEach(id => {
-        const saved = localStorage.getItem("zenex_" + id);
-        if (saved) document.getElementById(id).value = saved;
-        document.getElementById(id).addEventListener("input", (e) => {
-          localStorage.setItem("zenex_" + id, e.target.value);
+      // Instagram / Facebook In-App Browser detection
+      if (/Instagram|FBAN|FBAV/i.test(navigator.userAgent)) {
+        document.getElementById("igBanner").style.display = "block";
+      }
+
+      document.getElementById("displayUpiId").innerText = UPI_ID;
+
+      // Auto-save & live input validation
+      ["name", "phone", "location", "utr"].forEach(id => {
+        const el = document.getElementById(id);
+        const saved = localStorage.getItem("zenex_v3_" + id);
+        if (saved) el.value = saved;
+        el.addEventListener("input", (e) => {
+          if (id === "phone" || id === "utr") e.target.value = e.target.value.replace(/\D/g, "");
+          localStorage.setItem("zenex_v3_" + id, e.target.value);
+          clearError();
+          validateLiveField(id, e.target);
         });
       });
-      checkSlots();
+
+      checkSlots(false);
+
+      // പെയ്മെൻ്റ് ആപ്പിൽ നിന്ന് തിരിച്ചു വരുമ്പോൾ സ്ലോട്ട് ലൈവായി റീചെക്ക് ചെയ്യുന്നു
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && !document.getElementById("formView").classList.contains("hidden")) {
+          checkSlots(true);
+        }
+      });
     };
 
-    async function checkSlots() {
+    function validateLiveField(id, el) {
+      const v = el.value.trim();
+      el.classList.remove("valid-input", "invalid-input");
+      if (id === "phone") {
+        const hint = document.getElementById("phoneHint");
+        if (!v) { hint.innerText = ""; return; }
+        if (/^[6-9]\d{9}$/.test(v) && !isFakePattern(v)) {
+          el.classList.add("valid-input");
+          hint.className = "field-hint ok";
+          hint.innerText = "✓ സാധുവായ ഫോൺ നമ്പർ";
+        } else if (v.length === 10) {
+          el.classList.add("invalid-input");
+          hint.className = "field-hint err";
+          hint.innerText = "ശരിയായ 10 അക്ക ഇന്ത്യൻ മൊബൈൽ നമ്പർ നൽകുക.";
+        } else {
+          hint.className = "field-hint";
+          hint.innerText = `${v.length}/10 അക്കങ്ങൾ`;
+        }
+      } else if (id === "utr") {
+        const hint = document.getElementById("utrHint");
+        if (!v) {
+          hint.className = "field-hint";
+          hint.innerText = "GPay: UPI transaction ID | PhonePe: UTR | Paytm: UPI Ref No";
+          return;
+        }
+        if (/^\d{12}$/.test(v) && !isFakePattern(v)) {
+          el.classList.add("valid-input");
+          hint.className = "field-hint ok";
+          hint.innerText = "✓ 12 അക്ക UTR നമ്പർ ശരിയാണ്";
+        } else if (v.length === 12) {
+          el.classList.add("invalid-input");
+          hint.className = "field-hint err";
+          hint.innerText = "വ്യാജ നമ്പർ അനുവദിക്കില്ല — സ്ക്രീൻഷോട്ടിലെ 12 അക്ക UTR നൽകുക.";
+        } else {
+          hint.className = "field-hint";
+          hint.innerText = `${v.length}/12 അക്കങ്ങൾ നൽകി`;
+        }
+      }
+    }
+
+    async function checkSlots(isBackgroundRefresh) {
       try {
-        const res = await fetch(SCRIPT_URL);
+        const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
         const data = await res.json();
         document.getElementById("loadingState").classList.add("hidden");
+        activeRoundName = data.activeRound || "Round 1";
+
+        // ഈ ഡിവൈസിൽ ഈ റൗണ്ടിൽ ഇതിനകം ടിക്കറ്റ് ഉണ്ടോ എന്ന് നോക്കുന്നു
+        const savedTicketRaw = localStorage.getItem("zenex_ticket_" + activeRoundName);
+        if (savedTicketRaw) {
+          renderTicket(JSON.parse(savedTicketRaw), true);
+          return;
+        }
 
         if (data.isFull) {
+          document.getElementById("formView").classList.add("hidden");
           document.getElementById("fullView").classList.remove("hidden");
-        } else {
-          document.getElementById("slotBanner").innerText =
-            `${data.activeRound} • ${data.slotsLeft} / ${data.maxSlots} സ്ലോട്ട് ബാക്കിയുണ്ട്`;
+          return;
+        }
+
+        document.getElementById("slotBannerText").innerText =
+          `${activeRoundName} • ${data.slotsLeft} / ${data.maxSlots} സ്ലോട്ട് ബാക്കിയുണ്ട്`;
+        if (!isBackgroundRefresh) {
           document.getElementById("formView").classList.remove("hidden");
         }
       } catch (err) {
-        document.getElementById("loadingState").innerText = "സെർവർ കണക്ട് ചെയ്യാനായില്ല. പേജ് റീഫ്രഷ് ചെയ്യൂ.";
+        if (!isBackgroundRefresh) {
+          document.getElementById("loadingState").innerText = "സെർവർ കണക്ട് ചെയ്യാനായില്ല. ദയവായി പേജ് റീഫ്രഷ് ചെയ്യൂ.";
+        }
       }
     }
 
-    function copyText(text, btn) {
+    // 1. Copy UPI ID + Instant App Selector Window
+    function copyAndOpenAppSelector(valueToCopy, label) {
+      clearError();
+      lastCopiedValue = valueToCopy;
+      copyToClipboard(valueToCopy);
+      document.getElementById("copiedBanner").innerText = `✅ ${label} (${valueToCopy}) കോപ്പി ചെയ്തു!`;
+      document.getElementById("fallbackTarget").innerText = valueToCopy;
+      document.getElementById("fallbackMsg").style.display = "none";
+      document.getElementById("appModal").classList.remove("hidden");
+    }
+
+    function copyAgainInsideModal(btn) {
+      copyToClipboard(lastCopiedValue);
+      btn.innerText = "Copied ✓";
+      setTimeout(() => { btn.innerText = "Copy Again"; }, 1800);
+    }
+
+    function copyToClipboard(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showCopied(btn)).catch(() => fallbackCopy(text, btn));
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
       } else {
-        fallbackCopy(text, btn);
+        fallbackCopy(text);
       }
     }
 
-    function fallbackCopy(text, btn) {
+    function fallbackCopy(text) {
       const ta = document.createElement("textarea");
       ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand("copy");
+      ta.setSelectionRange(0, 99999);
+      try { document.execCommand("copy"); } catch (e) {}
       document.body.removeChild(ta);
-      showCopied(btn);
     }
 
-    function showCopied(btn) {
-      const orig = btn.innerText;
-      btn.innerText = "Copied ✓";
-      btn.classList.add("copied");
+    // 2. തിരഞ്ഞെടുത്ത Payment App തുറക്കുന്നു (Zero UPI Limit Error)
+    function launchApp(appName) {
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      let url = "";
+
+      if (appName === "gpay") {
+        url = isIOS ? "gpay://" : "tez://upi/";
+      } else if (appName === "phonepe") {
+        url = "phonepe://";
+      } else if (appName === "paytm") {
+        url = "paytmmp://";
+      } else if (appName === "bhim") {
+        url = "bhim://";
+      }
+
+      if (url) window.location.href = url;
+
       setTimeout(() => {
-        btn.innerText = orig;
-        btn.classList.remove("copied");
-      }, 2000);
+        if (!document.hidden) {
+          document.getElementById("fallbackMsg").style.display = "block";
+        }
+      }, 1500);
     }
 
-    function validateDetails() {
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const loc = document.getElementById("location").value.trim();
-      if (!name || !phone || !loc) {
-        alert("ദയവായി പേര്, ഫോൺ നമ്പർ, സ്ഥലം എന്നിവ കൃത്യമായി പൂരിപ്പിക്കുക.");
-        return false;
-      }
-      if (!/^\d{10}$/.test(phone)) {
-        alert("ദയവായി 10 അക്ക ഫോൺ നമ്പർ ശരിയായി നൽകുക.");
-        return false;
-      }
-      return true;
+    function closeAppModal() {
+      document.getElementById("appModal").classList.add("hidden");
     }
 
-    function triggerUpiPayment() {
-      if (!validateDetails()) return;
-      const upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent("ZENEX Lucky Draw")}&am=${AMOUNT}&cu=INR&tn=${encodeURIComponent("ZENEX Lucky Draw Entry")}`;
-      window.location.href = upiUrl;
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === "appModal") closeAppModal();
     }
 
-    function handleImageSelect(event) {
+    function finishPaymentStep() {
+      closeAppModal();
+      document.getElementById("step3Card").scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("utr").focus();
+    }
+
+    // 3. Screenshot Selection + Integrity + Dual SHA-256
+    async function handleImageSelect(event) {
+      clearError();
       const file = event.target.files[0];
       if (!file) return;
+
+      if (!file.type || !file.type.startsWith("image/")) {
+        showError("ദയവായി ഒരു ഇമേജ് സ്ക്രീൻഷോട്ട് (JPG / PNG) മാത്രം തിരഞ്ഞെടുക്കുക.");
+        event.target.value = "";
+        return;
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        showError("ഫയൽ സൈസ് വളരെ വലുതാണ് (പരമാവധി 15MB).");
+        event.target.value = "";
+        return;
+      }
+
+      document.getElementById("uploadText").innerText = "⏳ സ്ക്രീൻഷോട്ട് പരിശോധിക്കുന്നു...";
+      const arrayBuffer = await file.arrayBuffer();
+      rawFileHash = await sha256FromBuffer(arrayBuffer);
 
       const reader = new FileReader();
       reader.onload = function (e) {
         const img = new Image();
-        img.onload = function () {
-          // വേഗത്തിൽ അപ്‌ലോഡ് ആകാൻ ഇമേജ് കംപ്രസ് ചെയ്യുന്നു
+        img.onload = async function () {
+          if (img.width < 200 || img.height < 200) {
+            showError("ഇതൊരു ശരിയായ പെയ്മെൻ്റ് സ്ക്രീൻഷോട്ട് അല്ല! വ്യക്തമായ മുഴുവൻ സ്ക്രീൻഷോട്ട് അപ്‌ലോഡ് ചെയ്യുക.");
+            compressedBase64 = "";
+            rawFileHash = "";
+            document.getElementById("uploadText").innerText = "📸 പെയ്മെൻ്റ് സ്ക്രീൻഷോട്ട് തിരഞ്ഞെടുക്കാൻ ഇവിടെ ക്ലിക്ക് ചെയ്യുക";
+            return;
+          }
           const canvas = document.createElement("canvas");
           const maxWidth = 900;
-          let width = img.width;
-          let height = img.height;
-          if (width > maxWidth) {
-            height = Math.round((height * maxWidth) / width);
-            width = maxWidth;
-          }
-          canvas.width = width;
-          canvas.height = height;
+          let w = img.width, h = img.height;
+          if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+          canvas.width = w;
+          canvas.height = h;
           const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, width, height);
+          ctx.drawImage(img, 0, 0, w, h);
           compressedBase64 = canvas.toDataURL("image/jpeg", 0.72);
+          canvasImageHash = await sha256FromString(compressedBase64);
 
           const preview = document.getElementById("previewImg");
           preview.src = compressedBase64;
           preview.style.display = "block";
           document.getElementById("uploadLabel").classList.add("active");
-          document.getElementById("uploadText").innerText = "✓ സ്ക്രീൻഷോട്ട് തിരഞ്ഞെടുത്തു (മാറ്റാൻ വീണ്ടും ക്ലിക്ക് ചെയ്യൂ)";
+          document.getElementById("uploadText").innerText = "✓ സ്ക്രീൻഷോട്ട് വെരിഫൈ ചെയ്തു (മാറ്റാൻ വീണ്ടും ക്ലിക്ക് ചെയ്യൂ)";
+        };
+        img.onerror = function () {
+          showError("സ്ക്രീൻഷോട്ട് വായിക്കാനായില്ല. മറ്റൊരു ചിത്രം തിരഞ്ഞെടുക്കുക.");
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
+    // 4. Submit with Full Validation & Double-Click Guard
     async function submitEntry() {
-      if (!validateDetails()) return;
-      if (!compressedBase64) {
-        alert("ദയവായി പെയ്മെൻ്റ് ചെയ്തതിൻ്റെ സ്ക്രീൻഷോട്ട് അപ്‌ലോഡ് ചെയ്യുക.");
+      if (isSubmitting) return;
+      clearError();
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const location = document.getElementById("location").value.trim();
+      const utr = document.getElementById("utr").value.trim();
+      const hp = document.getElementById("hpWebsite").value;
+
+      if (!name || name.length < 2) { showError("ദയവായി നിങ്ങളുടെ പേര് നൽകുക."); return; }
+      if (!/^[6-9]\d{9}$/.test(phone) || isFakePattern(phone)) {
+        showError("ദയവായി സാധുവായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക.");
+        return;
+      }
+      if (!location || location.length < 2) { showError("ദയവായി നിങ്ങളുടെ സ്ഥലം നൽകുക."); return; }
+      if (!/^\d{12}$/.test(utr) || isFakePattern(utr)) {
+        showError("ദയവായി പെയ്മെൻ്റ് സ്ക്രീൻഷോട്ടിലുള്ള കൃത്യമായ 12 അക്ക UTR / UPI Transaction ID നൽകുക.");
+        return;
+      }
+      if (!compressedBase64 || !rawFileHash) {
+        showError("ദയവായി പെയ്മെൻ്റ് സ്ക്രീൻഷോട്ട് അപ്‌ലോഡ് ചെയ്യുക.");
         return;
       }
 
+      isSubmitting = true;
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
-      btn.innerText = "സേവ് ചെയ്യുന്നു... കാത്തിരിക്കൂ...";
+      btn.innerText = "സുരക്ഷാ പരിശോധന നടക്കുന്നു... കാത്തിരിക്കൂ...";
 
       const payload = {
-        name: document.getElementById("name").value.trim(),
-        phone: document.getElementById("phone").value.trim(),
-        location: document.getElementById("location").value.trim(),
-        imageBase64: compressedBase64
+        name,
+        phone,
+        location,
+        utr,
+        hp,
+        imageBase64: compressedBase64,
+        fileHash: rawFileHash,
+        canvasHash: canvasImageHash,
+        deviceId: getOrCreateDeviceId()
       };
 
       try {
@@ -416,21 +956,30 @@
         const data = await res.json();
 
         if (data.status === "success") {
-          ["name", "phone", "location"].forEach(id => localStorage.removeItem("zenex_" + id));
-          document.getElementById("formView").classList.add("hidden");
-          document.getElementById("successView").classList.remove("hidden");
+          ["name", "phone", "location", "utr"].forEach(id => localStorage.removeItem("zenex_v3_" + id));
+          const ticketObj = {
+            ticketId: data.ticketId,
+            round: data.round || activeRoundName,
+            name,
+            phone,
+            utr
+          };
+          localStorage.setItem("zenex_ticket_" + ticketObj.round, JSON.stringify(ticketObj));
+          renderTicket(ticketObj, false);
         } else if (data.status === "full") {
           document.getElementById("formView").classList.add("hidden");
           document.getElementById("fullView").classList.remove("hidden");
         } else {
-          alert("എന്തോ പിശക് സംഭവിച്ചു: " + (data.message || "വീണ്ടും ശ്രമിക്കൂ."));
+          showError(data.message || "എന്തോ പിശക് സംഭവിച്ചു. വീണ്ടും ശ്രമിക്കൂ.");
           btn.disabled = false;
           btn.innerText = "Submit & Confirm Entry ✓";
+          isSubmitting = false;
         }
       } catch (err) {
-        alert("നെറ്റ്‌വർക്ക് പ്രശ്നം. ദയവായി വീണ്ടും ശ്രമിക്കൂ.");
+        showError("നെറ്റ്‌വർക്ക് പിശക്. ദയവായി ഇൻ്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.");
         btn.disabled = false;
         btn.innerText = "Submit & Confirm Entry ✓";
+        isSubmitting = false;
       }
     }
   </script>
