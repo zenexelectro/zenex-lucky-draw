@@ -247,7 +247,7 @@
     .hidden { display: none !important; }
     .hp-field { position: absolute; left: -9999px; opacity: 0; pointer-events: none; }
 
-    /* Payment App & Bank Selector Modal */
+    /* Payment App Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -312,14 +312,20 @@
     }
     .modal-title { text-align: center; font-size: 16.5px; font-weight: 900; color: #facc15; margin-bottom: 4px; }
     .modal-sub { text-align: center; font-size: 12px; color: #d4d4d8; margin-bottom: 14px; line-height: 1.45; }
-    .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .app-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      max-width: 260px;
+      margin: 0 auto;
+    }
     .app-btn {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 14px 8px;
+      padding: 18px 8px;
       border-radius: 15px;
       border: 1px solid #33333d;
       background: #23232a;
@@ -330,7 +336,6 @@
       text-align: center;
     }
     .app-btn:active { transform: scale(0.96); background: #2d2d37; }
-    .app-btn small { font-size: 10.5px; color: #9ca3af; font-weight: 500; margin-top: -4px; }
     .logo-tile {
       width: 48px;
       height: 48px;
@@ -343,110 +348,7 @@
       overflow: hidden;
       flex-shrink: 0;
     }
-    .logo-tile.dark { background: #111114; border: 1px solid #333; }
-    .logo-tile.purple { background: #5f259f; }
-    .logo-tile.green { background: #25D366; }
-    .logo-tile.amazon { background: #232F3E; }
     .logo-tile svg { width: 34px; height: 34px; display: block; }
-
-    /* Sub-view header & Bank List */
-    .sub-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-    .back-btn {
-      background: #27272f;
-      border: 1px solid #3f3f4a;
-      color: #fff;
-      padding: 7px 12px;
-      border-radius: 9px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .sub-header-title { font-size: 15px; font-weight: 800; color: #facc15; }
-    .search-box {
-      padding: 10px 12px;
-      font-size: 16px;
-      margin-bottom: 12px;
-      border-radius: 10px;
-    }
-    .section-label {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #9ca3af;
-      margin: 10px 0 8px;
-    }
-    .bank-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 42vh;
-      max-height: 42dvh;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-right: 2px;
-    }
-    .bank-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      background: #222229;
-      border: 1px solid #32323c;
-      border-radius: 13px;
-      padding: 10px 12px;
-      color: #fff;
-      text-align: left;
-      cursor: pointer;
-    }
-    .bank-item:active { background: #2c2c36; transform: scale(0.99); }
-    .bank-item .logo-tile { width: 40px; height: 40px; border-radius: 10px; }
-    .bank-item .logo-tile svg { width: 28px; height: 28px; }
-    .bank-info { flex: 1; min-width: 0; }
-    .bank-name { font-size: 14px; font-weight: 700; color: #fff; }
-    .bank-app-sub { font-size: 11.5px; color: #a1a1aa; margin-top: 1px; }
-    .bank-arrow { color: #facc15; font-size: 16px; font-weight: 900; }
-
-    /* Bank Payment Guide Card */
-    .bank-guide-card {
-      background: #121216;
-      border: 1px solid #33333d;
-      border-radius: 14px;
-      padding: 16px 14px;
-      text-align: center;
-    }
-    .guide-logo-wrap { display: flex; justify-content: center; margin-bottom: 10px; }
-    .guide-bank-title { font-size: 17px; font-weight: 900; color: #fff; }
-    .guide-app-name { font-size: 12px; color: #facc15; margin-top: 2px; margin-bottom: 12px; }
-    .guide-steps {
-      text-align: left;
-      background: #1c1c23;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 12.5px;
-      line-height: 1.65;
-      color: #e4e4e7;
-      word-break: break-word;
-    }
-    .guide-steps strong { color: #facc15; }
-    .retry-open-btn {
-      width: 100%;
-      margin-top: 12px;
-      padding: 11px;
-      border: 1px solid #facc15;
-      border-radius: 10px;
-      background: #27272f;
-      color: #facc15;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
 
     .fallback-msg {
       display: none;
@@ -636,14 +538,14 @@
           </button>
 
           <div class="sub-copy-row">
-            <span class="sub-copy-text" id="displayUpiPhone">9061426805 (GPay / PhonePe)</span>
+            <span class="sub-copy-text" id="displayUpiPhone">9061426805 (GPay)</span>
             <button type="button" id="copyPhoneBtn" class="copy-mini-btn">
               Copy &amp; Pay
             </button>
           </div>
 
           <p class="helper-note">
-            മുകളിലെ <strong>Copy UPI ID</strong> ബട്ടൺ അമർത്തുമ്പോൾ UPI ID തനിയെ കോപ്പി ആവുകയും GPay, PhonePe, Paytm, Bank ആപ്പുകൾ തിരഞ്ഞെടുക്കാനുള്ള വിൻഡോ തുറക്കുകയും ചെയ്യും.
+            മുകളിലെ <strong>Copy UPI ID</strong> ബട്ടൺ അമർത്തുമ്പോൾ UPI ID തനിയെ കോപ്പി ആവുകയും <strong>Google Pay</strong> തുറക്കാനുള്ള വിൻഡോ കാണിക്കുകയും ചെയ്യും.
           </p>
         </div>
       </div>
@@ -657,7 +559,7 @@
 
         <label for="utr">12 അക്ക UPI Transaction ID / UTR Number *</label>
         <input type="tel" id="utr" placeholder="ഉദാ: 435128904512 (12 അക്കങ്ങൾ)" maxlength="12" inputmode="numeric" pattern="[0-9]*" autocomplete="off" />
-        <div id="utrHint" class="field-hint" aria-live="polite">GPay: UPI transaction ID | PhonePe: UTR | Paytm: UPI Ref No</div>
+        <div id="utrHint" class="field-hint" aria-live="polite">GPay: UPI transaction ID</div>
 
         <div class="field-label" style="margin-top:12px;">പെയ്മെൻ്റ് സ്ക്രീൻഷോട്ട് അപ്‌ലോഡ് ചെയ്യുക *</div>
         <label class="upload-box" id="uploadLabel" for="screenshotInput">
@@ -705,7 +607,7 @@
     </div>
   </div>
 
-  <!-- Pay With App & Bank Selector Popup Window -->
+  <!-- Pay With Google Pay Modal -->
   <div id="appModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalDialogTitle">
     <div class="modal-sheet" id="modalSheet">
       <div id="copiedBar" class="copied-bar">
@@ -713,11 +615,10 @@
         <button type="button" id="copyAgainBtn" class="copy-again-btn">Copy Again</button>
       </div>
 
-      <!-- VIEW 1: Main Popular Payment Apps -->
       <div id="mainAppsView">
-        <div class="modal-title" id="modalDialogTitle">Pay With — ആപ്പ് തിരഞ്ഞെടുക്കുക</div>
+        <div class="modal-title" id="modalDialogTitle">Pay With Google Pay</div>
         <p class="modal-sub">
-          ആപ്പ് തിരഞ്ഞെടുക്കുക ➔ <strong>Pay UPI ID</strong>-ൽ <strong>Paste</strong> ചെയ്യുക ➔ <strong>₹20</strong> അയച്ച് സ്ക്രീൻഷോട്ട് എടുക്കുക.
+          <strong>Google Pay</strong> ബട്ടൺ അമർത്തുക ➔ <strong>Pay UPI ID</strong>-ൽ <strong>Paste</strong> ചെയ്യുക ➔ <strong>₹20</strong> അയച്ച് സ്ക്രീൻഷോട്ട് എടുക്കുക.
         </p>
 
         <div class="app-grid">
@@ -732,75 +633,10 @@
             </div>
             <span>Google Pay</span>
           </button>
-
-          <button type="button" class="app-btn" data-launch-app="phonepe">
-            <div class="logo-tile purple">
-              <svg viewBox="0 0 48 48" aria-hidden="true">
-                <rect width="48" height="48" rx="12" fill="#5F259F"/>
-                <path fill="#FFFFFF" d="M35.5 14.2h-4.8l-4.2-4.6c-.7-.7-1.7-1-2.7-.7l-3.8 1.2c-.6.2-.7.9-.2 1.3l3.9 2.8h-9.2c-1 0-1.8.8-1.8 1.8v1.8c0 .6.5 1 1 1h2.4v8.2c0 4.5 2.7 7.1 6.8 7.1 1.7 0 3.3-.5 4.4-1.2v4.6c0 .9.7 1.6 1.6 1.6h2.2c.9 0 1.6-.7 1.6-1.6V18.8h2.8c.6 0 1-.4 1-1V15.2c0-.6-.4-1-1-1zm-8.2 14.3c-1.1.7-2.2 1-3.3 1-2.2 0-3.4-1.3-3.4-3.7v-7h6.7v9.7z"/>
-              </svg>
-            </div>
-            <span>PhonePe</span>
-          </button>
-
-          <button type="button" class="app-btn" data-launch-app="paytm">
-            <div class="logo-tile">
-              <svg viewBox="0 0 64 48" aria-hidden="true">
-                <text x="5" y="29" font-family="Arial,sans-serif" font-weight="900" font-size="16" fill="#002970">Pay</text>
-                <text x="34" y="29" font-family="Arial,sans-serif" font-weight="900" font-size="16" fill="#00BAF2">tm</text>
-                <rect x="6" y="34" width="26" height="3.2" rx="1.6" fill="#002970"/>
-                <rect x="34" y="34" width="23" height="3.2" rx="1.6" fill="#00BAF2"/>
-              </svg>
-            </div>
-            <span>Paytm</span>
-          </button>
-
-          <button type="button" class="app-btn" id="openBanksBtn">
-            <div class="logo-tile">
-              <svg viewBox="0 0 48 48" aria-hidden="true">
-                <polygon points="10,8 26,24 10,40 16,40 32,24 16,8" fill="#F37920"/>
-                <polygon points="20,8 36,24 20,40 26,40 42,24 26,8" fill="#008C45"/>
-              </svg>
-            </div>
-            <span>BHIM / Banks</span>
-            <small id="otherAppsCount">Federal, SBI, HDFC +16</small>
-          </button>
         </div>
 
         <div id="fallbackMsg" class="fallback-msg" role="status">
-          ആപ്പ് തനിയെ തുറന്നില്ലെങ്കിൽ നിങ്ങളുടെ ഫോണിൽ നേരിട്ട് പെയ്മെൻ്റ് ആപ്പ് തുറന്ന് കോപ്പി ചെയ്ത <strong id="fallbackTarget">rashid.ap@federal</strong> പേസ്റ്റ് ചെയ്ത് ₹20 അയക്കുക.
-        </div>
-      </div>
-
-      <!-- VIEW 2: BHIM + Other UPI Apps + All Banks Selector -->
-      <div id="banksView" class="hidden">
-        <div class="sub-header">
-          <button type="button" id="backToMainAppsBtn" class="back-btn">← തിരികെ</button>
-          <div class="sub-header-title">ബാങ്ക് / UPI ആപ്പ് തിരഞ്ഞെടുക്കുക</div>
-        </div>
-
-        <input type="search" id="bankSearchInput" class="search-box" placeholder="🔍 ബാങ്ക് അല്ലെങ്കിൽ ആപ്പ് തിരയുക (ഉദാ: Federal, SBI)..." autocomplete="off" />
-
-        <div id="banksListContainer" class="bank-list"></div>
-      </div>
-
-      <!-- VIEW 3: Selected Bank / App Guide -->
-      <div id="bankGuideView" class="hidden">
-        <div class="sub-header">
-          <button type="button" id="backToBanksBtn" class="back-btn">← ബാങ്കുകൾ</button>
-          <div class="sub-header-title">പെയ്മെൻ്റ് നിർദ്ദേശം</div>
-        </div>
-
-        <div class="bank-guide-card">
-          <div class="guide-logo-wrap" id="guideLogoSlot"></div>
-          <div class="guide-bank-title" id="guideBankName">Federal Bank</div>
-          <div class="guide-app-name" id="guideAppName">FedMobile / Lotza UPI</div>
-
-          <div class="guide-steps" id="guideStepsText"></div>
-
-          <button type="button" id="guideOpenAppBtn" class="retry-open-btn">
-            📲 ആപ്പ് തുറക്കാൻ വീണ്ടും ശ്രമിക്കുക
-          </button>
+          Google Pay തനിയെ തുറന്നില്ലെങ്കിൽ നിങ്ങളുടെ ഫോണിൽ നേരിട്ട് Google Pay തുറന്ന് കോപ്പി ചെയ്ത <strong id="fallbackTarget">rashid.ap@federal</strong> പേസ്റ്റ് ചെയ്ത് ₹20 അയക്കുക.
         </div>
       </div>
 
@@ -820,14 +656,14 @@
       const UPI_ID = "rashid.ap@federal";
       const UPI_PHONE = "9061426805";
       const UPI_AMOUNT = "20.00";
-      const DEFAULT_UTR_HINT = "GPay: UPI transaction ID | PhonePe: UTR | Paytm: UPI Ref No";
+      const DEFAULT_UTR_HINT = "GPay: UPI transaction ID";
       const DEFAULT_UPLOAD_TEXT = "📸 പെയ്മെൻ്റ് സ്ക്രീൻഷോട്ട് തിരഞ്ഞെടുക്കാൻ ഇവിടെ ക്ലിക്ക് ചെയ്യുക";
       const MAX_FILE_BYTES = 15 * 1024 * 1024;
       const GET_TIMEOUT_MS = 15000;
       const POST_TIMEOUT_MS = 35000;
       const IMAGE_EXT_REGEX = /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i;
 
-      // Universal UPI deep link — Android OS shows the system payment app chooser
+      // Universal UPI deep link (fallback for iOS / custom needs)
       const UPI_URI =
         "upi://pay?pa=" + encodeURIComponent(UPI_ID) +
         "&pn=" + encodeURIComponent("ZENEX Lucky Draw") +
@@ -845,191 +681,8 @@
       let isProcessingImage = false;
       let isCheckingSlots = false;
       let imageLoadToken = 0;
-      let selectedBankObj = null;
       let fallbackTimer = null;
       let copyAgainTimer = null;
-
-      // ===== ORIGINAL VECTOR SVG LOGOS FOR UPI APPS & BANKS =====
-      const OTHER_UPI_APPS = [
-        {
-          id: "bhim",
-          name: "BHIM UPI",
-          appName: "BHIM Official App",
-          type: "upi",
-          schemeIOS: "bhim://",
-          tileClass: "",
-          steps: "BHIM ആപ്പ് തുറന്ന് <strong>Send Money ➔ UPI ID</strong> എന്നതിൽ കോപ്പി ചെയ്ത <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><polygon points="10,8 26,24 10,40 16,40 32,24 16,8" fill="#F37920"/><polygon points="20,8 36,24 20,40 26,40 42,24 26,8" fill="#008C45"/></svg>'
-        },
-        {
-          id: "amazon",
-          name: "Amazon Pay",
-          appName: "Amazon Shopping App",
-          type: "upi",
-          schemeIOS: "amazon://",
-          tileClass: "amazon",
-          steps: "Amazon ആപ്പ് തുറന്ന് <strong>Amazon Pay ➔ Send Money ➔ To UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><text x="15" y="29" font-family="Arial,sans-serif" font-weight="900" font-size="25" fill="#FFFFFF">a</text><path d="M9 34c9 6.5 21 6.5 30 0" stroke="#FF9900" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M35 31.5l5 1.8-2.4 4.8" stroke="#FF9900" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-        },
-        {
-          id: "whatsapp",
-          name: "WhatsApp Pay",
-          appName: "WhatsApp Payments",
-          type: "upi",
-          schemeIOS: "whatsapp://",
-          tileClass: "green",
-          steps: "WhatsApp തുറന്ന് മുകളിലെ <strong>⋮ ➔ Payments ➔ Send payment ➔ Send to a UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFFFFF" d="M24 7C14.6 7 7 14.4 7 23.6c0 3.2.9 6.3 2.6 8.9L7 41l8.8-2.5c2.5 1.3 5.3 2 8.2 2 9.4 0 17-7.4 17-16.6S33.4 7 24 7zm9.5 23.4c-.4 1.1-2.3 2.1-3.2 2.2-.8.1-1.9.2-3-.2-1.8-.6-4.1-1.9-6.9-4.6-2.9-2.8-4.5-6-5-7-.5-1-.1-2.2.5-2.9.5-.5 1.1-.7 1.6-.7h1.1c.4 0 .9.1 1.2 1l1.5 3.6c.2.4.1.9-.1 1.2l-.9 1.1c-.3.3-.3.7-.1 1.1.7 1.3 1.7 2.5 2.9 3.5 1.1.9 2.4 1.6 3.7 2 .4.1.8 0 1.1-.3l1.3-1.5c.3-.4.8-.5 1.3-.3l3.4 1.6c.5.2.8.5.9.9.1.4.1 1.3-.5 2.3z"/></svg>'
-        },
-        {
-          id: "cred",
-          name: "CRED UPI",
-          appName: "CRED App",
-          type: "upi",
-          schemeIOS: "credpay://",
-          tileClass: "dark",
-          steps: "CRED ആപ്പ് തുറന്ന് <strong>Pay ➔ Pay to UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 8h26v21L24 41 11 29V8z" fill="none" stroke="#FFFFFF" stroke-width="3"/><path d="M17 15h14v11l-7 6-7-6V15z" fill="none" stroke="#FFFFFF" stroke-width="2.2"/></svg>'
-        }
-      ];
-
-      const INDIAN_BANKS = [
-        {
-          id: "federal",
-          name: "Federal Bank",
-          appName: "FedMobile / Lotza UPI",
-          keywords: "federal fedmobile lotza kerala",
-          schemeIOS: "fedmobile://",
-          steps: "നിങ്ങളുടെ ഫോണിൽ <strong>FedMobile</strong> (അല്ലെങ്കിൽ Lotza) തുറന്ന് <strong>BHIM UPI ➔ Send Money ➔ UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#004C97"/><path d="M35 0h3a10 10 0 0 1 10 10v28a10 10 0 0 1-10 10h-9L35 0z" fill="#FFC20E"/><text x="5" y="30" font-family="Arial,sans-serif" font-weight="900" font-size="13.5" fill="#FFFFFF">FED</text></svg>'
-        },
-        {
-          id: "sbi",
-          name: "State Bank of India (SBI)",
-          appName: "YONO SBI / BHIM SBI Pay",
-          keywords: "sbi state bank yono",
-          schemeIOS: "yonosbi://",
-          steps: "<strong>YONO SBI</strong> അല്ലെങ്കിൽ <strong>BHIM SBI Pay</strong> തുറന്ന് <strong>YONO Pay ➔ BHIM UPI ➔ Pay to UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#00B5EF"/><circle cx="24" cy="21" r="5" fill="#FFFFFF"/><rect x="21.8" y="24" width="4.4" height="19" fill="#FFFFFF"/></svg>'
-        },
-        {
-          id: "hdfc",
-          name: "HDFC Bank",
-          appName: "HDFC MobileBanking / PayZapp",
-          keywords: "hdfc payzapp",
-          schemeIOS: "hdfcbank://",
-          steps: "<strong>HDFC MobileBanking</strong> (അല്ലെങ്കിൽ PayZapp) തുറന്ന് <strong>Pay ➔ UPI Payment ➔ Send Money to UPI ID</strong>-ൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" fill="#ED232A"/><rect x="13" y="13" width="22" height="22" fill="#FFFFFF"/><rect x="22" y="6" width="4" height="36" fill="#FFFFFF"/><rect x="6" y="22" width="36" height="4" fill="#FFFFFF"/><rect x="17" y="17" width="14" height="14" fill="#004C8F"/></svg>'
-        },
-        {
-          id: "icici",
-          name: "ICICI Bank",
-          appName: "iMobile Pay",
-          keywords: "icici imobile",
-          schemeIOS: "imobile://",
-          steps: "<strong>iMobile Pay</strong> തുറന്ന് <strong>BHIM UPI ➔ Send Money ➔ Pay to UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#F37E20"/><circle cx="25" cy="13" r="4" fill="#FFFFFF"/><path d="M18 21h9l-4 17h-7l4-13h-3z" fill="#FFFFFF"/><path d="M10 38c8 4 20 4 28 0" stroke="#9E1B32" stroke-width="3.5" fill="none"/></svg>'
-        },
-        {
-          id: "axis",
-          name: "Axis Bank",
-          appName: "open by Axis Bank",
-          keywords: "axis open mobile",
-          schemeIOS: "axisbank://",
-          steps: "<strong>Axis Mobile (open)</strong> തുറന്ന് <strong>BHIM UPI ➔ Send Money ➔ UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,7 8,40 17,40 24,25 31,40 40,40" fill="#97144D"/><polygon points="24,25 19,35 29,35" fill="#FFFFFF"/></svg>'
-        },
-        {
-          id: "canara",
-          name: "Canara Bank",
-          appName: "Canara ai1",
-          keywords: "canara ai1",
-          schemeIOS: "canaraai1://",
-          steps: "<strong>Canara ai1</strong> തുറന്ന് <strong>UPI ➔ Send Money to UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,6 6,38 24,38" fill="#0091D5"/><polygon points="24,6 42,38 24,38" fill="#FFD200"/><polygon points="24,18 15,38 33,38" fill="#004C97"/></svg>'
-        },
-        {
-          id: "sib",
-          name: "South Indian Bank",
-          appName: "SIB Mirror+",
-          keywords: "south indian bank sib mirror kerala",
-          schemeIOS: "sibmirror://",
-          steps: "<strong>SIB Mirror+</strong> തുറന്ന് <strong>BHIM UPI ➔ Send Money ➔ Pay to UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#9B1C20"/><circle cx="24" cy="24" r="16" fill="none" stroke="#FACC15" stroke-width="2.5"/><text x="24" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="15" fill="#FFFFFF">SIB</text></svg>'
-        },
-        {
-          id: "bob",
-          name: "Bank of Baroda",
-          appName: "bob World",
-          keywords: "baroda bob world",
-          schemeIOS: "bobworld://",
-          steps: "<strong>bob World</strong> തുറന്ന് <strong>UPI ➔ Send Money ➔ Pay to UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#F26522"/><path d="M14 14h12c4 0 7 2 7 5.5 0 2.2-1.4 4-3.5 4.5 2.8.7 4.5 2.6 4.5 5.2 0 4-3.2 6.8-8 6.8H14V14zm6 8.5h5c1.5 0 2.5-.8 2.5-2s-1-2-2.5-2h-5v4zm0 9h5.8c1.8 0 2.8-.9 2.8-2.3 0-1.4-1-2.2-2.8-2.2H20v4.5z" fill="#FFFFFF"/></svg>'
-        },
-        {
-          id: "kotak",
-          name: "Kotak Mahindra Bank",
-          appName: "Kotak811 / Kotak Bank",
-          keywords: "kotak 811 mahindra",
-          schemeIOS: "kotakbank://",
-          steps: "<strong>Kotak Bank / Kotak811</strong> തുറന്ന് <strong>BHIM UPI ➔ Send Money ➔ UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#ED1C24"/><path d="M24 24c-2.6-4.4-5.2-6.8-8.2-6.8-4 0-6.8 3-6.8 6.8s2.8 6.8 6.8 6.8c3 0 5.6-2.4 8.2-6.8z" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round"/><path d="M24 24c2.6-4.4 5.2-6.8 8.2-6.8 4 0 6.8 3 6.8 6.8s-2.8 6.8-6.8 6.8c-3 0-5.6-2.4-8.2-6.8z" fill="none" stroke="#003366" stroke-width="3.6" stroke-linejoin="round"/></svg>'
-        },
-        {
-          id: "pnb",
-          name: "Punjab National Bank (PNB)",
-          appName: "PNB One",
-          keywords: "pnb punjab national",
-          schemeIOS: "pnbone://",
-          steps: "<strong>PNB One</strong> തുറന്ന് <strong>UPI ➔ Send Money ➔ Pay to UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#A20A3A"/><circle cx="24" cy="18" r="7" fill="#FDB913"/><circle cx="17" cy="29" r="6" fill="#FDB913"/><circle cx="31" cy="29" r="6" fill="#FDB913"/><text x="24" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="11" fill="#A20A3A">PNB</text></svg>'
-        },
-        {
-          id: "union",
-          name: "Union Bank of India",
-          appName: "Vyom App",
-          keywords: "union bank vyom",
-          schemeIOS: "vyom://",
-          steps: "<strong>Vyom (Union Bank)</strong> തുറന്ന് <strong>BHIM UPI ➔ Send Money ➔ UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="19" cy="24" r="11" fill="none" stroke="#E31E24" stroke-width="4.5"/><circle cx="29" cy="24" r="11" fill="none" stroke="#0054A6" stroke-width="4.5"/></svg>'
-        },
-        {
-          id: "kgb",
-          name: "Kerala Gramin Bank",
-          appName: "KGB mPay",
-          keywords: "kerala gramin kgb mpay",
-          schemeIOS: "kgbmpay://",
-          steps: "<strong>KGB mPay</strong> (അല്ലെങ്കിൽ BHIM) തുറന്ന് <strong>UPI ➔ Send Money to UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#15803D"/><path d="M0 32h48v6a10 10 0 0 1-10 10H10A10 10 0 0 1 0 38v-6z" fill="#0284C7"/><text x="24" y="26" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="14" fill="#FFFFFF">KGB</text></svg>'
-        },
-        {
-          id: "indianbank",
-          name: "Indian Bank",
-          appName: "IndOASIS",
-          keywords: "indian bank indoasis",
-          schemeIOS: "indoasis://",
-          steps: "<strong>IndOASIS</strong> തുറന്ന് <strong>BHIM UPI ➔ Send Money ➔ UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#003399"/><circle cx="24" cy="24" r="14" fill="none" stroke="#FACC15" stroke-width="3"/><text x="24" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="15" fill="#FACC15">IB</text></svg>'
-        },
-        {
-          id: "csb",
-          name: "CSB Bank",
-          appName: "CSB Mobile+",
-          keywords: "csb catholic syrian kerala",
-          schemeIOS: "csbmobile://",
-          steps: "<strong>CSB Mobile+</strong> തുറന്ന് <strong>UPI ➔ Pay to UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#881337"/><text x="24" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="15" fill="#FACC15">CSB</text></svg>'
-        },
-        {
-          id: "esaf",
-          name: "ESAF Small Finance Bank",
-          appName: "ESAF Mobile Banking",
-          keywords: "esaf kerala small finance",
-          schemeIOS: "esafbank://",
-          steps: "<strong>ESAF Mobile Banking</strong> തുറന്ന് <strong>UPI ➔ Send Money to UPI ID</strong> എന്നതിൽ <strong>{TARGET}</strong> പേസ്റ്റ് ചെയ്ത് <strong>₹20</strong> അയക്കുക.",
-          svg: '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#DC2626"/><path d="M0 33h48v5a10 10 0 0 1-10 10H10A10 10 0 0 1 0 38v-5z" fill="#1D4ED8"/><text x="24" y="26" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="12.5" fill="#FFFFFF">ESAF</text></svg>'
-        }
-      ];
 
       // Safe localStorage wrapper (prevents SecurityError / QuotaExceededError crashes in WebViews)
       const memoryStorage = Object.create(null);
@@ -1059,16 +712,6 @@
 
       function byId(id) {
         return document.getElementById(id);
-      }
-
-      function escapeHtml(str) {
-        return String(str).replace(/[&<>"']/g, (ch) => ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;"
-        }[ch]));
       }
 
       function safeScrollIntoView(el, block) {
@@ -1400,8 +1043,7 @@
         byId("modalSheet").scrollTop = 0;
       }
 
-      // ===== UNIVERSAL UPI LAUNCH (FIXED) =====
-      // Opens an anchor click — most reliable across browsers/WebViews.
+      // ===== UNIVERSAL UPI LAUNCH =====
       function openUpiLink(url) {
         if (!url) return;
         try {
@@ -1419,33 +1061,16 @@
         }
       }
 
-      // Android → universal upi://pay (OS shows the floating payment-app chooser)
-      // iOS → per-app scheme when known, otherwise universal upi://pay
-      function openUpiPayment(iosSchemeFallback) {
-        clearFallbackTimer();
-        const fb = byId("fallbackMsg");
-        if (fb) fb.style.display = "none";
-
-        let target = UPI_URI;
-        if (isIOSDevice() && iosSchemeFallback) {
-          target = iosSchemeFallback;
-        }
-        openUpiLink(target);
-        scheduleFallback();
-      }
-
       // ===== COPY + MODAL NAVIGATION =====
       async function copyAndOpenAppSelector(valueToCopy, label) {
         clearError();
         clearFallbackTimer();
-        selectedBankObj = null;
         lastCopiedValue = valueToCopy;
         lastCopiedLabel = label;
 
         byId("fallbackTarget").textContent = valueToCopy;
         byId("fallbackMsg").style.display = "none";
         updateCopiedBanner(true, label, valueToCopy);
-        showMainAppsView();
 
         byId("appModal").classList.remove("hidden");
         document.body.classList.add("modal-open");
@@ -1453,123 +1078,6 @@
 
         const copied = await copyToClipboard(valueToCopy);
         updateCopiedBanner(copied, label, valueToCopy);
-      }
-
-      function showMainAppsView() {
-        clearFallbackTimer();
-        byId("mainAppsView").classList.remove("hidden");
-        byId("banksView").classList.add("hidden");
-        byId("bankGuideView").classList.add("hidden");
-        resetModalScroll();
-      }
-
-      function openBanksView() {
-        clearFallbackTimer();
-        byId("mainAppsView").classList.add("hidden");
-        byId("bankGuideView").classList.add("hidden");
-        byId("banksView").classList.remove("hidden");
-        byId("bankSearchInput").value = "";
-        renderBanksList("");
-        resetModalScroll();
-      }
-
-      function filterBanksList() {
-        const q = byId("bankSearchInput").value.trim().toLowerCase();
-        renderBanksList(q);
-      }
-
-      function renderBanksList(query) {
-        const container = byId("banksListContainer");
-        let html = "";
-
-        const matchedUpi = OTHER_UPI_APPS.filter((a) =>
-          !query ||
-          a.name.toLowerCase().includes(query) ||
-          a.appName.toLowerCase().includes(query)
-        );
-        const matchedBanks = INDIAN_BANKS.filter((b) =>
-          !query ||
-          b.name.toLowerCase().includes(query) ||
-          b.appName.toLowerCase().includes(query) ||
-          b.keywords.toLowerCase().includes(query)
-        );
-
-        if (matchedUpi.length > 0) {
-          html += '<div class="section-label">Other UPI Apps</div>';
-          matchedUpi.forEach((app) => {
-            html += `
-              <button type="button" class="bank-item" data-kind="upi" data-id="${escapeHtml(app.id)}">
-                <div class="logo-tile ${escapeHtml(app.tileClass || "")}">${app.svg}</div>
-                <div class="bank-info">
-                  <div class="bank-name">${escapeHtml(app.name)}</div>
-                  <div class="bank-app-sub">${escapeHtml(app.appName)}</div>
-                </div>
-                <span class="bank-arrow" aria-hidden="true">➔</span>
-              </button>`;
-          });
-        }
-
-        if (matchedBanks.length > 0) {
-          html += '<div class="section-label">Bank Apps (UPI)</div>';
-          matchedBanks.forEach((bank) => {
-            html += `
-              <button type="button" class="bank-item" data-kind="bank" data-id="${escapeHtml(bank.id)}">
-                <div class="logo-tile">${bank.svg}</div>
-                <div class="bank-info">
-                  <div class="bank-name">${escapeHtml(bank.name)}</div>
-                  <div class="bank-app-sub">${escapeHtml(bank.appName)}</div>
-                </div>
-                <span class="bank-arrow" aria-hidden="true">➔</span>
-              </button>`;
-          });
-        }
-
-        if (!html) {
-          html = `<div style="text-align:center; padding:22px 10px; color:#9ca3af; font-size:13px;">
-            തിരഞ്ഞ ബാങ്ക് ലിസ്റ്റിൽ ഇല്ല — നിങ്ങളുടെ ബാങ്ക് ആപ്പ് തുറന്ന് കോപ്പി ചെയ്ത <strong style="color:#facc15;">${escapeHtml(lastCopiedValue)}</strong> പേസ്റ്റ് ചെയ്ത് ₹20 അയച്ചാലും മതി!
-          </div>`;
-        }
-
-        container.innerHTML = html;
-      }
-
-      function selectBankOrUpi(kind, id) {
-        const list = kind === "upi" ? OTHER_UPI_APPS : INDIAN_BANKS;
-        const item = list.find((x) => x.id === id);
-        if (!item) return;
-
-        selectedBankObj = item;
-        const safeTarget = escapeHtml(lastCopiedValue);
-        const stepInstruction = item.steps.replace("{TARGET}", () => safeTarget);
-
-        byId("guideLogoSlot").innerHTML = `<div class="logo-tile ${escapeHtml(item.tileClass || "")}">${item.svg}</div>`;
-        byId("guideBankName").textContent = item.name;
-        byId("guideAppName").textContent = item.appName;
-
-        const chooserHint = isIOSDevice()
-          ? ""
-          : "<br><br>📱 <strong>Android:</strong> താഴെ OS-ന്റെ payment app chooser (floating window) തുറക്കും — നിങ്ങളുടെ ആപ്പ് അതിൽ നിന്ന് തിരഞ്ഞെടുക്കുക.";
-
-        byId("guideStepsText").innerHTML =
-          `1) <strong>${safeTarget}</strong> ഇതിനകം കോപ്പി ചെയ്തിട്ടുണ്ട്.<br><br>` +
-          `2) ${stepInstruction}<br><br>` +
-          `3) പെയ്മെൻ്റ് കഴിഞ്ഞാൽ <strong>സ്ക്രീൻഷോട്ട്</strong> എടുത്ത് താഴെ പച്ച ബട്ടൺ അമർത്തുക.` +
-          chooserHint;
-
-        byId("banksView").classList.add("hidden");
-        byId("bankGuideView").classList.remove("hidden");
-        resetModalScroll();
-
-        const copyPromise = copyToClipboard(lastCopiedValue);
-        openUpiPayment(item.schemeIOS);
-        copyPromise.then((copied) => updateCopiedBanner(copied, lastCopiedLabel, lastCopiedValue));
-      }
-
-      function retrySelectedBankApp() {
-        if (!selectedBankObj) return;
-        const copyPromise = copyToClipboard(lastCopiedValue);
-        openUpiPayment(selectedBankObj.schemeIOS);
-        copyPromise.then((copied) => updateCopiedBanner(copied, lastCopiedLabel, lastCopiedValue));
       }
 
       async function copyAgainInsideModal() {
@@ -1584,26 +1092,21 @@
         }, 1800);
       }
 
-      // Main 3 UPI Apps
+      // Google Pay launch (only GPay, per user requirement)
       function launchApp(appName) {
+        if (appName !== "gpay") return;
+
         clearFallbackTimer();
         const fb = byId("fallbackMsg");
         if (fb) fb.style.display = "none";
 
         const copyPromise = copyToClipboard(lastCopiedValue);
 
-        let target = UPI_URI;
-
+        let target;
         if (isIOSDevice()) {
-          if (appName === "gpay") target = "gpay://";
-          else if (appName === "phonepe") target = "phonepe://";
-          else if (appName === "paytm") target = "paytmmp://";
+          target = "gpay://";
         } else {
-          // Android: GPay and Paytm direct schemes (confirmed working).
-          // PhonePe and everything else uses universal chooser (fixes "not opening").
-          if (appName === "gpay") target = "tez://upi/";
-          else if (appName === "paytm") target = "paytmmp://";
-          // phonepe → UPI_URI (system chooser)
+          target = "tez://upi/";
         }
 
         openUpiLink(target);
@@ -1845,13 +1348,9 @@
         }
 
         byId("displayUpiId").textContent = UPI_ID;
-        byId("displayUpiPhone").textContent = `${UPI_PHONE} (GPay / PhonePe)`;
+        byId("displayUpiPhone").textContent = `${UPI_PHONE} (GPay)`;
         byId("fallbackTarget").textContent = UPI_ID;
         byId("waHelpLink").href = `https://wa.me/91${UPI_PHONE}?text=Hi%20ZENEX%2C%20I%20paid%20Rs.20%20for%20Lucky%20Draw%20but%20round%20became%20full.`;
-        const moreCount = Math.max(0, OTHER_UPI_APPS.length + INDIAN_BANKS.length - 3);
-        byId("otherAppsCount").textContent = `Federal, SBI, HDFC +${moreCount}`;
-
-        renderBanksList("");
 
         ["name", "phone", "location", "utr"].forEach((id) => {
           const el = byId(id);
@@ -1891,11 +1390,6 @@
         byId("copyUpiBtn").addEventListener("click", () => copyAndOpenAppSelector(UPI_ID, "UPI ID"));
         byId("copyPhoneBtn").addEventListener("click", () => copyAndOpenAppSelector(UPI_PHONE, "Phone Number"));
         byId("copyAgainBtn").addEventListener("click", copyAgainInsideModal);
-        byId("openBanksBtn").addEventListener("click", openBanksView);
-        byId("backToMainAppsBtn").addEventListener("click", showMainAppsView);
-        byId("backToBanksBtn").addEventListener("click", openBanksView);
-        byId("bankSearchInput").addEventListener("input", filterBanksList);
-        byId("guideOpenAppBtn").addEventListener("click", retrySelectedBankApp);
         byId("modalDoneBtn").addEventListener("click", finishPaymentStep);
         byId("modalCloseBtn").addEventListener("click", closeAppModal);
         byId("screenshotInput").addEventListener("change", handleImageSelect);
@@ -1907,12 +1401,6 @@
 
         document.querySelectorAll("[data-launch-app]").forEach((btn) => {
           btn.addEventListener("click", () => launchApp(btn.getAttribute("data-launch-app")));
-        });
-
-        byId("banksListContainer").addEventListener("click", (e) => {
-          const itemBtn = e.target.closest(".bank-item");
-          if (!itemBtn) return;
-          selectBankOrUpi(itemBtn.getAttribute("data-kind"), itemBtn.getAttribute("data-id"));
         });
 
         document.addEventListener("keydown", (e) => {
